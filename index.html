@@ -685,7 +685,7 @@ const rnd = a => a[Math.floor(Math.random()*a.length)];
    ===================================================================== */
 const VOICE = "You write for NANDYVISUALS, an independent AI cinematic production studio run by Nandy. House rules you never break: sentence case, plain verbs, no em dashes, no sparkle or rocket emoji, no words like unlock, elevate, seamless, game-changer, dive in, or level up. No 'it's not X, it's Y' constructions. Never open with a one-word sentence fragment for drama. Write like a real person who makes films, not like marketing.";
 
-const PROXY = "api/claude";
+const PROXY = "https://visionaries-rouge.vercel.app/api/proxy";
 function readOut(d){ return (d.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n").trim(); }
 
 async function ask(messages, system){
@@ -707,7 +707,7 @@ async function ask(messages, system){
       else {
         state.proxy = true; checkLive();
         const e = await r.json().catch(()=>({}));
-        throw new Error(e.error || "Engine error "+r.status+".");
+        throw new Error((e.error && e.error.message) || e.error || "Engine error "+r.status+".");
       }
     }catch(err){
       if(state.proxy === true) throw err;
